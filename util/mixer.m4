@@ -89,6 +89,90 @@ define(`STREAM_PLAYBACK_MIXER',
 `	]'
 `}')
 dnl
+dnl STREAM_PP_MIXER(stream-index, sg-index, name)
+define(`STREAM_PP_MIXER',
+`'
+`SectionControlMixer."$3" {'
+`	reg "-1"'
+`	index STR($1)'
+`	max "1"'
+`	invert "false"'
+`'
+`	channel."fl" {'
+`                reg "-1"'
+`    		max "1"'
+`        }'
+`'
+`	ops."ctl" {'
+`		get "SND_SOC_AR_TPLG_FE_BE_GRAPH_CTL_MIX"'
+`		put "SND_SOC_AR_TPLG_FE_BE_GRAPH_CTL_MIX"'
+`		info "1"'
+`	}'
+`'
+`	data ['
+`                "NAME_PREFIX.sub_graph$2_data"'
+`	]'
+`}')
+dnl
+dnl DEVICE_PP_MIXER(stream-index, sg-index, name)
+define(`DEVICE_PP_MIXER',
+`'
+`SectionControlMixer."$3" {'
+`	reg "-1"'
+`	index STR($2)'
+`	max "1"'
+`	invert "false"'
+`'
+`	channel."fl" {'
+`                reg "-1"'
+`    		max "1"'
+`        }'
+`'
+`	ops."ctl" {'
+`		get "SND_SOC_AR_TPLG_FE_BE_GRAPH_CTL_MIX"'
+`		put "SND_SOC_AR_TPLG_FE_BE_GRAPH_CTL_MIX"'
+`		info "1"'
+`	}'
+`'
+`	data ['
+`                "NAME_PREFIX.sub_graph$2_data"'
+`	]'
+`}')
+dnl
+dnl STREAM_PP_PLAYBACK_MIXER(dev-index, device-mixer, strem1, stream2... streamN)
+define(`STREAM_PP_PLAYBACK_MIXER',
+`'
+`SectionWidget."$2 Audio Mixer" {'
+`    	reg "-1"'
+`        index STR($1)'
+`        type "mixer"'
+`'
+`        mixer ['
+`		stream_device_list(shift($@))'
+`        ]'
+`'
+`	data ['
+`                "stream_pp$1.sub_graph1_data"'
+`	]'
+`}')
+dnl
+dnl DEVICE_PP_PLAYBACK_MIXER(dev-index, device-mixer, strem1, stream2... streamN)
+define(`DEVICE_PP_PLAYBACK_MIXER',
+`'
+`SectionWidget."$2 Audio Mixer" {'
+`    	reg "-1"'
+`        index STR($1)'
+`        type "mixer"'
+`'
+`        mixer ['
+`		stream_device_list(shift($@))'
+`        ]'
+`'
+`	data ['
+`                "device_pp$1.sub_graph1_data"'
+`	]'
+`}')
+dnl
 dnl STREAM_MASTER_PLAYBACK_VOLUME_CTRL(stream-index)
 define(`STREAM_MASTER_PLAYBACK_VOLUME_CTRL',
 `'
